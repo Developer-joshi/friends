@@ -1,0 +1,39 @@
+
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Friends" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Friends List</h1>
+  <%= link_to "New friend", new_friend_path, class: "btn btn-primary" %>
+</div>
+
+<div id="friends" class="table-responsive">
+  <table class="table table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Phone No</th>
+        <th>Insta</th>
+        <th>Age</th>
+        <th colspan="1">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @friends.each do |friend| %>
+        <tr>
+          <td><%= friend.first_name %></td>
+          <td><%= friend.last_name %></td>
+          <td><%= friend.phone_no %></td>
+          <td><%= friend.insta_id %></td>
+          <td><%= friend.age %></td>
+          <td>
+            <%= link_to "Show", friend, class: "btn btn-sm btn-outline-secondary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
